@@ -1,53 +1,27 @@
-<svg fill="none" viewBox="0 0 345 110" width="345px" height="110px"
-  xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img" aria-label="SilenZcience">
   <foreignObject width="100%" height="100%">
-    <div xmlns="http://www.w3.org/1999/xhtml">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="width:900px;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
       <style>
-
-        .wrapper {
-            text-align: center;
-            background-color: #fffefe00;
-            width: 345px;
-            height: 110px
-        }
-
         h1 {
-            color: #fff;
-            font-size: 42px;
-            position: center;
-            font-weight: 700;
-            font-family: "Josefin Sans", sans-serif;
-            background: linear-gradient(to right, #41b782 15%, #fffefe 50%, #28394a 85%, #41b782 100%);
-            background-size: 200% auto;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation:  textclip 1.5s linear infinite,
-                        rotateH1 ease-in-out 1s infinite alternate;
-            display: inline-block;
+          margin: 0;
+          font-family: "Josefin Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+          font-size: 96px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          line-height: 1;
+          color: transparent;
+          background: linear-gradient(to right, #41b782 15%, #fffefe 50%, #28394a 85%, #41b782 100%);
+          background-size: 200% auto;
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: textclip 5s linear infinite;
         }
-
         @keyframes textclip {
-            to {
-                background-position: 200% center;
-            }
+          to { background-position: 200% center; }
         }
-
-        @keyframes rotateH1 {
-            0% {
-                transform: rotate(3deg);
-            }
-            100% {
-                transform: rotate(-3deg);
-            }
-        }
-
       </style>
-
-        <div class="wrapper">
-          <h1>SilenZcience</h1>
-        </div>
-
+      <h1>SilenZcience</h1>
     </div>
   </foreignObject>
 </svg>

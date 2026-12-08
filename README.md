@@ -2,144 +2,44 @@
 <!-- Profile Views -->
 <img align="right" alt="VisitorBadge.'" src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FSilenZcience&label=Visitors&icon=person-circle&color=%23479f76" />
 
-<h2>
-	<a href="#">&#x200B;</a>
-	<a href="#contact" title="Noto Emoji, licensed under CC BY 4.0">
-		<img unselectable="on" pointer-events="none" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4ab/512.gif" width="30" />
-	</a>
-	<b>Hi there, I'm Silas</b>
-</h2>
-<!-- # [&#x200B;](#) 💫 Hi there, I'm Silas -->
-
-<!-- <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient"><br/>
-</p> -->
-
 <!-- Username -->
 <p align="center">
 	<a href="https://github.com/SilenZcience/SilenZcience/blame/main/CSS_UsernameDark.svg#gh-dark-mode-only">
-      <img width="43.2%" alt="Username in CSS" src="./CSS_UsernameDark.svg#gh-dark-mode-only">
+		<img width="90%" alt="SilenZcience" src="./CSS_UsernameDark.svg#gh-dark-mode-only">
 	</a>
 	<a href="https://github.com/SilenZcience/SilenZcience/blame/main/CSS_UsernameBright.svg#gh-light-mode-only">
-      <img width="43.2%" alt="Username in CSS" src="./CSS_UsernameBright.svg#gh-light-mode-only">
-    </a>
+		<img width="90%" alt="SilenZcience" src="./CSS_UsernameBright.svg#gh-light-mode-only">
+	</a>
 </p>
 
-<!-- Messages -->
+<!-- Tagline -->
 <p align="center">
-	<img src="https://readme-typing-svg.demolab.com/?lines=Hi,+I%27m+Silas.;Student+at+Heinrich-Heine-University.;Studying+for+my+master%27s+degree.;&center=true&width=500&height=50" />
+	<img src="https://readme-typing-svg.demolab.com/?lines=Systems+%26+tooling.;Open+source.;Always+building+something.&center=true&width=560&height=46&font=Fira+Code&weight=600&size=20&pause=1400&color=2E9E77&vCenter=true" />
 </p>
 
-<!-- Statistic Details -->
-<details open>
+<p align="center"><sub>✦ &nbsp; ✧ &nbsp; ✦</sub></p>
 
-<summary>
-<b>📊Github Stats and Activity </b>
-</summary>
-<h2>
-	<a href="#">&#x200B;</a>
-	<a href="https://github.com/SilenZcience">
-		<img unselectable="on" pointer-events="none" src="https://media4.giphy.com/media/MIGbtLZoVjbl0bYbAd/giphy.gif?cid=ecf05e472t2h0i8d7dcjaoau9iqtchhr899hxmpxzzgc7lyw&rid=giphy.gif" width="30" />
+<!-- Streak -->
+<p align="center">
+	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: dark)" height="320px">
 	</a>
-	Github Stats and Activity
-</h2>
+	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: light)" height="320px">
+	</a>
+</p>
 
-
-<details open>
-<summary>🔥 Github Streak Stats</summary>
-<h2>
-	<a href="#">&#x200B;</a>
-	<a href="#about-the-project" title="Noto Emoji, licensed under CC BY 4.0">
-		<img unselectable="on" pointer-events="none" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.gif" width="30" />
+<!-- Stats -->
+<p align="center">
+	<a href="https://github.com/SilenZcience#gh-dark-mode-only">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=radical&hide_border=true#gh-dark-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: dark)" height="180px">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-dark-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: dark)" height="180px">
 	</a>
-	<b>Github Streak Stats</b>
-</h2>
-<!-- <h2><a href="#">&#x200B;</a>🔥 Github Streak Stats</h2> -->
-<!-- Github Streak -->
-<div align="center" style="display: flex;">
-	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: dark)" height="192px">
+	<a href="https://github.com/SilenZcience#gh-light-mode-only">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=vue&hide_border=true#gh-light-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: light)" height="180px">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=vue&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-light-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: light)" height="180px">
 	</a>
-	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: light)" height="192px">
-	</a>
-</div>
-</details>
-
-<details open>
-<summary>🎓 GitHub Profile Stats</summary>
-<h2>
-	<a href="#">&#x200B;</a>
-	<a href="#about-the-project" title="Noto Emoji, licensed under CC BY 4.0">
-		<img unselectable="on" pointer-events="none" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" width="30" />
-	</a>
-	<b>GitHub Profile Stats</b>
-</h2>
-<!-- <h2><a href="#">&#x200B;</a>💻 GitHub Profile Stats</h2> -->
-<!-- Github Stats -->
-<!-- language Stats -->
-<div align="center" style="display: flex;">
-	<!-- Dark Mode Images -->
-    <a href="https://github.com/SilenZcience#gh-dark-mode-only">
-        <img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=radical&hide_border=true#gh-dark-mode-only" alt="SilenZcience' Github Stats" media="(prefers-color-scheme: dark)" height="175px">
-        <img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-dark-mode-only" alt="SilenZcience' Top Languages" media="(prefers-color-scheme: dark)" height="175px">
-    </a>
-	<!-- <a href="./GameOfLife/GithubProfileStatsDarkGif.gif#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="./GameOfLife/GithubProfileStatsDarkGif.gif#gh-dark-mode-only" alt="SilenZcience' Github Stats" media="(prefers-color-scheme: dark)" height="175px">
-	</a>
-	<a href="./GameOfLife/GithubLanguagesUsedDarkGif.gif#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="./GameOfLife/GithubLanguagesUsedDarkGif.gif#gh-dark-mode-only" alt="SilenZcience' Top Languages" media="(prefers-color-scheme: dark)" height="175px">
-	</a> -->
-	<!-- Light Mode Images -->
-    <a href="https://github.com/SilenZcience#gh-light-mode-only">
-        <img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=vue&hide_border=true#gh-light-mode-only" alt="SilenZcience' Github Stats" media="(prefers-color-scheme: light)" height="175px">
-        <img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=vue&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-light-mode-only" alt="SilenZcience' Top Languages" media="(prefers-color-scheme: light)" height="175px">
-    </a>
-	<!-- <a href="./GameOfLife/GithubProfileStatsLightGif.gif#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="./GameOfLife/GithubProfileStatsLightGif.gif#gh-light-mode-only" alt="SilenZcience' Github Stats" media="(prefers-color-scheme: light)" height="175px">
-	</a>
-	<a href="./GameOfLife/GithubLanguagesUsedLightGif.gif#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="./GameOfLife/GithubLanguagesUsedLightGif.gif#gh-light-mode-only" alt="SilenZcience' Top Languages" media="(prefers-color-scheme: light)" height="175px">
-	</a> -->
-</div>
-</details>
-
-<details open>
-<summary>🍻 GitHub Contribution Stats</summary>
-<h2>
-	<a href="#">&#x200B;</a>
-	<a href="#about-the-project" title="Noto Emoji, licensed under CC BY 4.0">
-		<img unselectable="on" pointer-events="none" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f37b/512.gif" width="30" />
-	</a>
-	<b>GitHub Contribution Stats</b>
-</h2>
-<!-- <h2><a href="#">&#x200B;</a>🍻 GitHub Contribution Stats</h2> -->
-<!-- Contribution Graph -->
-<div align="center" style="display: flex;">
-	<!-- Dark Mode Images -->
-    <a href="https://github.com/SilenZcience#gh-dark-mode-only">
-        <img src="https://github-readme-activity-graph.vercel.app/graph?username=SilenZcience&custom_title=Silas+Kraume's%20Contribution%20Graph&theme=merko&bg_color=141321&hide_border=true&line=d83a7d&point=f7d747#gh-dark-mode-only" alt="SilenZcience' Contribution Graph" media="(prefers-color-scheme: dark)" height="175px">
-        <img src="https://github-contribution-card.vercel.app/api?username=SilenZcience&limit=5&theme=radical&combine_all_yearly_contributions=true&hide_border=true#gh-dark-mode-only" alt="SilenZcience' Contributor Stats" media="(prefers-color-scheme: dark)" height="175px">
-    </a>
-	<!-- <a href="./GameOfLife/GithubContributionGraphDarkGif.gif#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="./GameOfLife/GithubContributionGraphDarkGif.gif#gh-dark-mode-only" alt="SilenZcience' Contribution Graph" media="(prefers-color-scheme: dark)" height="175px">
-	</a>
-	<a href="./GameOfLife/GithubContributorStatsDarkGif.gif#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="./GameOfLife/GithubContributorStatsDarkGif.gif#gh-dark-mode-only" alt="SilenZcience' Contributor Stats" media="(prefers-color-scheme: dark)" height="175px">
-	</a> -->
-	<!-- Light Mode Images -->
-    <a href="https://github.com/SilenZcience#gh-light-mode-only">
-        <img src="https://github-readme-activity-graph.vercel.app/graph?username=SilenZcience&custom_title=Silas+Kraume's%20Contribution%20Graph&theme=vue&bg_color=fffefe&hide_border=true&point=28394a#gh-light-mode-only" alt="SilenZcience' Contribution Graph" media="(prefers-color-scheme: light)" height="175px">
-        <img src="https://github-contribution-card.vercel.app/api?username=SilenZcience/api?username=SilenZcience&limit=5&theme=vue&combine_all_yearly_contributions=true&hide_border=true#gh-light-mode-only" alt="SilenZcience' Contributor Stats" media="(prefers-color-scheme: light)" height="175px">
-    </a>
-	<!-- <a href="./GameOfLife/GithubContributionGraphLightGif.gif#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="./GameOfLife/GithubContributionGraphLightGif.gif#gh-light-mode-only" alt="SilenZcience' Contribution Graph" media="(prefers-color-scheme: light)" height="175px">
-	</a>
-	<a href="./GameOfLife/GithubContributorStatsLightGif.gif#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="./GameOfLife/GithubContributorStatsLightGif.gif#gh-light-mode-only" alt="SilenZcience' Contributor Stats" media="(prefers-color-scheme: light)" height="175px">
-	</a> -->
-</div>
-</details>
+</p>
 
 <details>
 <summary>⚡ Recent GitHub Activity</summary>
@@ -154,12 +54,10 @@
 
 </details>
 
-</details>
-
 <!-- Tech Stack -->
 <details>
-<summary><b>🔧My Tech Stack</b></summary>
-</br>
+<summary><b>🔧 Tech stack</b></summary>
+<br/>
 
 ![Ubuntu](https://img.shields.io/badge/ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Windows](https://img.shields.io/badge/windows-0078D6?style=for-the-badge&logo=data:image/svg+xml;base64,PCFET0NUWVBFIHN2ZyBQVUJMSUMgIi0vL1czQy8vRFREIFNWRyAxLjEvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KDTwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIFRyYW5zZm9ybWVkIGJ5OiBTVkcgUmVwbyBNaXhlciBUb29scyAtLT4KPHN2ZyBmaWxsPSIjRkZGRkZGIiB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAzMiAzMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHJva2U9IiNGRkZGRkYiPgoNPGcgaWQ9IlNWR1JlcG9fYmdDYXJyaWVyIiBzdHJva2Utd2lkdGg9IjAiLz4KDTxnIGlkPSJTVkdSZXBvX3RyYWNlckNhcnJpZXIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgoNPGcgaWQ9IlNWR1JlcG9faWNvbkNhcnJpZXIiPiA8cGF0aCBkPSJNMSwxNUgxMmExLDEsMCwwLDAsMS0xVjQuMTdhMSwxLDAsMCwwLS4zNS0uNzcsMSwxLDAsMCwwLS44MS0uMjJMLjg0LDVBMSwxLDAsMCwwLDAsNnY4QTEsMSwwLDAsMCwxLDE1Wk0yLDYuODVsOS0xLjVWMTNIMloiLz4gPHBhdGggZD0iTTMwLjg0LDBsLTE1LDIuNWExLDEsMCwwLDAtLjg0LDFWMTRhMSwxLDAsMCwwLDEsMUgzMWExLDEsMCwwLDAsMS0xVjFhMSwxLDAsMCwwLS4zNS0uNzZBMSwxLDAsMCwwLDMwLjg0LDBaTTMwLDEzSDE3VjQuMzVMMzAsMi4xOFoiLz4gPHBhdGggZD0iTS44NCwyN2wxMSwxLjgzSDEyYTEsMSwwLDAsMCwxLTFWMThhMSwxLDAsMCwwLTEtMUgxYTEsMSwwLDAsMC0xLDF2OEExLDEsMCwwLDAsLjg0LDI3Wk0yLDE5aDl2Ny42NWwtOS0xLjVaIi8+IDxwYXRoIGQ9Ik0zMSwxN0gxNmExLDEsMCwwLDAtMSwxVjI4LjVhMSwxLDAsMCwwLC44NCwxbDE1LDIuNUgzMWExLDEsMCwwLDAsLjY1LS4yNEExLDEsMCwwLDAsMzIsMzFWMThBMSwxLDAsMCwwLDMxLDE3Wk0zMCwyOS44MiwxNywyNy42NVYxOUgzMFoiLz4gPC9nPgoNPC9zdmc+)
@@ -210,13 +108,24 @@
 </details>
 
 - - - -
-<!-- ## [&#x200B;](#) Game of Life <a href="https://github.com/SilenZcience/GameOfLifeAction/blob/main/GameOfLife/GameOfLife.py">(click to see Source)</a> -->
-<!-- GameOfLife -->
-<!-- Dark Mode Image -->
-<a href="https://github.com/SilenZcience/GameOfLifeAction#gh-dark-mode-only">
-	<img src="./GameOfLife/Transition-dark.gif#gh-dark-mode-only" alt="Game of Life">
-</a>
-<!-- Light Mode Image -->
-<a href="https://github.com/SilenZcience/GameOfLifeAction#gh-light-mode-only">
-	<img src="./GameOfLife/Transition-light.gif#gh-light-mode-only" alt="Game of Life">
-</a>
+
+<!-- Game of Life -->
+<details>
+<summary><b>🎮 Game of Life</b></summary>
+<br/>
+
+<p align="center">
+	<a href="https://github.com/SilenZcience/GameOfLifeAction#gh-dark-mode-only">
+		<img src="./GameOfLife/Transition-dark.gif#gh-dark-mode-only" alt="Game of Life">
+	</a>
+	<a href="https://github.com/SilenZcience/GameOfLifeAction#gh-light-mode-only">
+		<img src="./GameOfLife/Transition-light.gif#gh-light-mode-only" alt="Game of Life">
+	</a>
+</p>
+
+</details>
+
+<!-- Footer -->
+<p align="center">
+	<img src="./Footer.svg" width="100%" alt="" />
+</p>
