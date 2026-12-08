@@ -22,21 +22,21 @@
 <!-- Streak -->
 <p align="center">
 	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only">
-		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: dark)" height="320px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: dark)" width="812">
 	</a>
 	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only">
-		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: light)" height="320px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: light)" width="812">
 	</a>
 </p>
 
 <!-- Stats -->
 <p align="center">
 	<a href="https://github.com/SilenZcience#gh-dark-mode-only">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=radical&hide_border=true#gh-dark-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: dark)" height="180px">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=radical&hide_border=true#gh-dark-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: dark)" height="180px">
 		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-dark-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: dark)" height="180px">
 	</a>
 	<a href="https://github.com/SilenZcience#gh-light-mode-only">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&hide=issues,contribs&count_private=true&theme=vue&hide_border=true#gh-light-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: light)" height="180px">
+		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=vue&hide_border=true#gh-light-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: light)" height="180px">
 		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=vue&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-light-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: light)" height="180px">
 	</a>
 </p>
