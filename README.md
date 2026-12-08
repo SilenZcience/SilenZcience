@@ -22,10 +22,10 @@
 <!-- Streak -->
 <p align="center">
 	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only">
-		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: dark)" width="812">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: dark)" width="703">
 	</a>
 	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only">
-		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: light)" width="812">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub streak" media="(prefers-color-scheme: light)" width="703">
 	</a>
 </p>
 
