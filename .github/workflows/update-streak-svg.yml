@@ -1,0 +1,66 @@
+name: Update Streak SVG
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: streak-svg-push
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate animated streak SVGs
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          mkdir -p "$OUT"
+          python scripts/animate_streak.py \
+            --url "https://github-readme-streak-stats-sk.vercel.app/?user=SilenZcience&theme=radical&hide_border=true" \
+            --out "$OUT/streak-dark.svg"
+          python scripts/animate_streak.py \
+            --url "https://github-readme-streak-stats-sk.vercel.app/?user=SilenZcience&theme=vue&hide_border=true" \
+            --out "$OUT/streak-light.svg"
+
+      - name: Publish to single-commit streak branch
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/out"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Skip when the generated files match what the branch already serves,
+          # so unchanged days do not create throwaway orphan commits.
+          if git ls-remote --exit-code --heads origin streak >/dev/null 2>&1; then
+            git fetch --depth=1 origin streak
+            git show FETCH_HEAD:streak/streak-dark.svg > "$OUT/prev-dark.svg" 2>/dev/null || true
+            git show FETCH_HEAD:streak/streak-light.svg > "$OUT/prev-light.svg" 2>/dev/null || true
+            if cmp -s "$OUT/streak-dark.svg" "$OUT/prev-dark.svg" \
+              && cmp -s "$OUT/streak-light.svg" "$OUT/prev-light.svg"; then
+              echo "No changes to publish"
+              exit 0
+            fi
+          fi
+
+          # Orphan (parentless) commit: the streak branch always has exactly one
+          # commit. Old commits become unreachable and are pruned by GitHub GC.
+          git branch -D streak-publish >/dev/null 2>&1 || true
+          git checkout --orphan streak-publish
+          git rm -rf --quiet .
+          mkdir -p streak
+          cp "$OUT/streak-dark.svg" "$OUT/streak-light.svg" streak/
+          git add streak/streak-dark.svg streak/streak-light.svg
+          git commit -m "chore: update animated streak SVGs"
+          git push --force origin HEAD:streak

@@ -57,13 +57,13 @@
 <!-- <h2><a href="#">&#x200B;</a>🔥 Github Streak Stats</h2> -->
 <!-- Github Streak -->
 <div align="center" style="display: flex;">
-	<a href="./GameOfLife/GithubStreakStatsDarkGif.gif#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
-        <img src="./GameOfLife/GithubStreakStatsDarkGif.gif#gh-dark-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: dark)" height="192px">
+	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" media="(prefers-color-scheme: dark)">
+        <img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-dark.svg#gh-dark-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: dark)" height="192px">
 	</a>
-	<a href="./GameOfLife/GithubStreakStatsLightGif.gif#gh-light-mode-only" media="(prefers-color-scheme: light)">
-        <img src="./GameOfLife/GithubStreakStatsLightGif.gif#gh-light-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: light)" height="192px">
+	<a href="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" media="(prefers-color-scheme: light)">
+        <img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/streak/streak-light.svg#gh-light-mode-only" alt="SilenZcience' Streak" media="(prefers-color-scheme: light)" height="192px">
 	</a>
-</p>
+</div>
 </details>
 
 <details open>
