@@ -2,6 +2,14 @@
 <!-- Profile Views -->
 <img align="right" alt="VisitorBadge.'" src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FSilenZcience&label=Visitors&icon=person-circle&color=%23479f76" />
 
+<h2>
+	<a href="#">&#x200B;</a>
+	<a href="#contact" title="Noto Emoji, licensed under CC BY 4.0">
+		<img unselectable="on" pointer-events="none" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4ab/512.gif" width="30" />
+	</a>
+	<b>Hi there, I'm Silas</b>
+</h2>
+
 <!-- Username -->
 <p align="center">
 	<a href="https://github.com/SilenZcience/SilenZcience/blame/main/CSS_UsernameDark.svg#gh-dark-mode-only">
@@ -32,12 +40,12 @@
 <!-- Stats -->
 <p align="center">
 	<a href="https://github.com/SilenZcience#gh-dark-mode-only">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=radical&hide_border=true#gh-dark-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: dark)" height="180px">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-dark-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: dark)" height="180px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/cards/stats-dark.svg#gh-dark-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: dark)" height="180px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/cards/langs-dark.svg#gh-dark-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: dark)" height="180px">
 	</a>
 	<a href="https://github.com/SilenZcience#gh-light-mode-only">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=vue&hide_border=true#gh-light-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: light)" height="180px">
-		<img src="https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=vue&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell&card_width=320#gh-light-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: light)" height="180px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/cards/stats-light.svg#gh-light-mode-only" alt="SilenZcience's GitHub stats" media="(prefers-color-scheme: light)" height="180px">
+		<img src="https://raw.githubusercontent.com/SilenZcience/SilenZcience/streak/cards/langs-light.svg#gh-light-mode-only" alt="SilenZcience's top languages" media="(prefers-color-scheme: light)" height="180px">
 	</a>
 </p>
 

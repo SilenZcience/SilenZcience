@@ -1,12 +1,19 @@
-name: Update Streak SVG
+name: Update Animated README SVGs
 
 on:
   schedule:
     - cron: '0 5 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'scripts/animate_cards.py'
+      - 'scripts/animate_streak.py'
+      - '.github/workflows/update-streak-svg.yml'
 
 concurrency:
-  group: streak-svg-push
+  group: readme-svg-push
   cancel-in-progress: false
 
 jobs:
@@ -22,21 +29,41 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate animated streak SVGs
+      - name: Generate animated SVGs
         run: |
           OUT="$RUNNER_TEMP/out"
-          mkdir -p "$OUT"
+          mkdir -p "$OUT/streak" "$OUT/cards"
           python scripts/animate_streak.py \
             --url "https://github-readme-streak-stats-sk.vercel.app/?user=SilenZcience&theme=radical&hide_border=true" \
-            --out "$OUT/streak-dark.svg"
+            --out "$OUT/streak/streak-dark.svg"
           python scripts/animate_streak.py \
             --url "https://github-readme-streak-stats-sk.vercel.app/?user=SilenZcience&theme=vue&hide_border=true" \
-            --out "$OUT/streak-light.svg"
+            --out "$OUT/streak/streak-light.svg"
+          python scripts/animate_cards.py --kind stats \
+            --url "https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=radical&hide_border=true" \
+            --out "$OUT/cards/stats-dark.svg"
+          python scripts/animate_cards.py --kind stats \
+            --url "https://github-readme-stats-sigma-red.vercel.app/api?username=SilenZcience&show_icons=true&include_all_commits=true&count_private=true&theme=vue&hide_border=true" \
+            --out "$OUT/cards/stats-light.svg"
+          python scripts/animate_cards.py --kind langs \
+            --url "https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell,Jupyter%20Notebook,Inno%20Setup&card_width=320" \
+            --out "$OUT/cards/langs-dark.svg"
+          python scripts/animate_cards.py --kind langs \
+            --url "https://github-readme-stats-sigma-red.vercel.app/api/top-langs/?username=SilenZcience&langs_count=10&theme=vue&hide_border=true&include_all_commits=true&count_private=true&layout=compact&hide=Makefile,Batchfile,HTML,Hack,Scilab,PowerShell,Jupyter%20Notebook,Inno%20Setup&card_width=320" \
+            --out "$OUT/cards/langs-light.svg"
 
       - name: Publish to single-commit streak branch
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/out"
+          FILES=(
+            streak/streak-dark.svg
+            streak/streak-light.svg
+            cards/stats-dark.svg
+            cards/stats-light.svg
+            cards/langs-dark.svg
+            cards/langs-light.svg
+          )
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,10 +72,16 @@ jobs:
           # so unchanged days do not create throwaway orphan commits.
           if git ls-remote --exit-code --heads origin streak >/dev/null 2>&1; then
             git fetch --depth=1 origin streak
-            git show FETCH_HEAD:streak/streak-dark.svg > "$OUT/prev-dark.svg" 2>/dev/null || true
-            git show FETCH_HEAD:streak/streak-light.svg > "$OUT/prev-light.svg" 2>/dev/null || true
-            if cmp -s "$OUT/streak-dark.svg" "$OUT/prev-dark.svg" \
-              && cmp -s "$OUT/streak-light.svg" "$OUT/prev-light.svg"; then
+            changed=0
+            for f in "${FILES[@]}"; do
+              prev="$OUT/prev-$(basename "$f")"
+              if ! git show "FETCH_HEAD:$f" > "$prev" 2>/dev/null; then
+                changed=1
+                continue
+              fi
+              cmp -s "$OUT/$f" "$prev" || changed=1
+            done
+            if [ "$changed" -eq 0 ]; then
               echo "No changes to publish"
               exit 0
             fi
@@ -59,8 +92,11 @@ jobs:
           git branch -D streak-publish >/dev/null 2>&1 || true
           git checkout --orphan streak-publish
           git rm -rf --quiet .
-          mkdir -p streak
-          cp "$OUT/streak-dark.svg" "$OUT/streak-light.svg" streak/
-          git add streak/streak-dark.svg streak/streak-light.svg
-          git commit -m "chore: update animated streak SVGs"
+          mkdir -p streak cards
+          cp "$OUT"/streak/*.svg streak/
+          cp "$OUT"/cards/*.svg cards/
+          git add streak/streak-dark.svg streak/streak-light.svg \
+                  cards/stats-dark.svg cards/stats-light.svg \
+                  cards/langs-dark.svg cards/langs-light.svg
+          git commit -m "chore: update animated README SVGs"
           git push --force origin HEAD:streak
