@@ -49,6 +49,8 @@
 	</a>
 </p>
 
+<p align="center"><sub>✦ &nbsp; ✧ &nbsp; ✦</sub></p>
+
 <details>
 <summary>⚡ Recent GitHub Activity</summary>
 
@@ -115,7 +117,7 @@
 
 </details>
 
-- - - -
+</br>
 
 <!-- Game of Life -->
 <details>
