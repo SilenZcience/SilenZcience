@@ -36,20 +36,9 @@ STYLE = """
     0%, 100% { opacity: 1; }
     50%      { opacity: .62; }
   }
-  @keyframes card-header-glow {
-    0%, 100% { fill: __ACCENT__; }
-    50%      { fill: __ACCENT2__; }
-  }
   @keyframes card-rank-hue {
     0%, 100% { fill: __ACCENT__; }
     50%      { fill: __ACCENT2__; }
-  }
-  @keyframes card-sheen {
-    0%   { transform: translateX(-40px); opacity: 0; }
-    6%   { opacity: .75; }
-    22%  { opacity: .75; }
-    32%  { transform: translateX(560px); opacity: 0; }
-    100% { transform: translateX(560px); opacity: 0; }
   }
   @keyframes card-edge {
     0%, 100% { opacity: .08; }
@@ -67,8 +56,7 @@ STYLE = """
   }
 
   .header {
-    animation: fadeInAnimation .8s ease-in-out forwards,
-               card-header-glow 4s ease-in-out infinite;
+    animation: fadeInAnimation .8s ease-in-out forwards;
   }
   .rank-text {
     animation: scaleInAnimation .3s ease-in-out forwards,
@@ -116,20 +104,18 @@ STYLE = """
     transform-origin: center;
     animation: card-spin 16s linear infinite;
   }
-  .card-sheen { opacity: 0; animation: card-sheen 9s ease-in-out infinite; }
   .card-edge { opacity: .15; animation: card-edge 4.6s ease-in-out infinite; }
 
   @media (prefers-reduced-motion: reduce) {
     .header, .rank-text, .stagger, .card-row, .card-row svg.icon,
     .card-row circle, .rank-circle, .card-rank-glow, .card-dash,
-    .card-dash-rev, .card-orbit, .card-bar, .card-sheen, .card-edge {
+    .card-dash-rev, .card-orbit, .card-bar, .card-edge {
       animation: none !important;
     }
     .stagger, .card-row, .card-row svg.icon, .card-row circle {
       opacity: 1 !important;
       transform: none !important;
     }
-    .card-sheen { opacity: 0 !important; }
     .card-rank-glow { opacity: .18; }
     .card-edge { opacity: .15; }
   }
@@ -161,14 +147,10 @@ def _palette(url: str) -> dict[str, str]:
         return {
             "accent": "#41B883",
             "accent2": "#F8D847",
-            "sheen": "#41B883",
-            "sheen_op": ".10",
         }
     return {
         "accent": "#FE428E",
         "accent2": "#F8D847",
-        "sheen": "#FFFFFF",
-        "sheen_op": ".12",
     }
 
 
@@ -179,7 +161,7 @@ def _style(palette: dict[str, str]) -> str:
     )
 
 
-def _defs(palette: dict[str, str], width: float, height: float, kind: str) -> str:
+def _defs(palette: dict[str, str], kind: str) -> str:
     rank = ""
     if kind == "stats":
         rank = f"""
@@ -188,15 +170,7 @@ def _defs(palette: dict[str, str], width: float, height: float, kind: str) -> st
         <stop offset='100%' stop-color='{palette['accent']}' stop-opacity='0'/>
       </radialGradient>"""
     return f"""
-    <defs>
-      <linearGradient id='card-sheen-grad' x1='0' y1='0' x2='1' y2='0'>
-        <stop offset='0%' stop-color='{palette['sheen']}' stop-opacity='0'/>
-        <stop offset='50%' stop-color='{palette['sheen']}' stop-opacity='{palette['sheen_op']}'/>
-        <stop offset='100%' stop-color='{palette['sheen']}' stop-opacity='0'/>
-      </linearGradient>
-      <clipPath id='card-clip'>
-        <rect x='0.5' y='0.5' width='{width - 1:g}' height='{height * 0.99:.2f}' rx='4.5'/>
-      </clipPath>{rank}
+    <defs>{rank}
     </defs>"""
 
 
@@ -272,10 +246,6 @@ def _rank_fx(svg: str, palette: dict[str, str]) -> str:
 def _front(palette: dict[str, str], width: float, height: float) -> str:
     return f"""
     <g class='card-fx' pointer-events='none'>
-      <g clip-path='url(#card-clip)'>
-        <rect class='card-sheen' x='-160' y='0' width='160' height='{height:g}'
-              fill='url(#card-sheen-grad)'/>
-      </g>
       <rect class='card-edge' x='0.5' y='0.5' width='{width - 1:g}'
             height='{height * 0.99:.2f}' rx='4.5' fill='none'
             stroke='{palette['accent']}' stroke-width='1'/>
@@ -303,7 +273,7 @@ def inject(svg: str, url: str, kind: str) -> str:
     svg = svg.replace(
         "</style>",
         f"</style>\n<style id='card-anim'>{_style(palette)}</style>"
-        f"{_defs(palette, width, height, kind)}",
+        f"{_defs(palette, kind)}",
         1,
     )
 

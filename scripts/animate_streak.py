@@ -100,7 +100,6 @@ def _palette(url: str) -> dict[str, object]:
             "hot": "#F8D847",
             "lite": "#2E9E77",
             "ember": "#2E8B6E",
-            "sheen": "#273849",
             "sparks": ["#41B883", "#F8D847", "#2E8B6E", "#2E9E77"],
         }
     return {
@@ -108,7 +107,6 @@ def _palette(url: str) -> dict[str, object]:
         "hot": "#F8D847",
         "lite": "#FFA6C9",
         "ember": "#FF8A3D",
-        "sheen": "#FFFFFF",
         "sparks": ["#F8D847", "#FE428E", "#FF8A3D", "#FFA6C9"],
     }
 
@@ -187,35 +185,6 @@ def _style(c: dict[str, object]) -> str:
         0%, 100% {{ opacity: .10; transform: scale(.95); }}
         50%      {{ opacity: .34; transform: scale(1.08); }}
       }}
-      @keyframes sk-side-num {{
-        0%, 100% {{ transform: scale(1); }}
-        50%      {{ transform: scale(1.05); }}
-      }}
-      @keyframes sk-side-glow {{
-        0%, 100% {{ opacity: .08; transform: scale(.92); }}
-        50%      {{ opacity: .30; transform: scale(1.08); }}
-      }}
-      @keyframes sk-side-hue {{
-        0%, 100% {{ fill: {flame}; }}
-        50%      {{ fill: {lite}; }}
-      }}
-      @keyframes sk-divider {{
-        0%, 100% {{ stroke-opacity: .45; }}
-        50%      {{ stroke-opacity: 1; }}
-      }}
-      @keyframes sk-line-spark {{
-        0%   {{ opacity: 0; transform: translateY(0); }}
-        12%  {{ opacity: .9; }}
-        70%  {{ opacity: .55; }}
-        100% {{ opacity: 0; transform: translateY(142px); }}
-      }}
-      @keyframes sk-sheen {{
-        0%   {{ transform: translateX(-180px); opacity: 0; }}
-        6%   {{ opacity: .7; }}
-        22%  {{ opacity: .7; }}
-        32%  {{ transform: translateX(560px); opacity: 0; }}
-        100% {{ transform: translateX(560px); opacity: 0; }}
-      }}
       @keyframes sk-edge {{
         0%, 100% {{ opacity: .08; }}
         50%      {{ opacity: .35; }}
@@ -250,30 +219,16 @@ def _style(c: dict[str, object]) -> str:
       .sk-num text  {{ animation: sk-num-hue 2.8s ease-in-out infinite; }}
       .sk-num-glow  {{ transform-box: fill-box; transform-origin: center;
                        animation: sk-num-glow 2.3s ease-in-out infinite; }}
-      .sk-side      {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-side-num 3.4s ease-in-out infinite; }}
-      .sk-side-right {{ animation-delay: -1.2s; }}
-      .sk-side text {{ animation: sk-side-hue 3.4s ease-in-out infinite; }}
-      .sk-side-right text {{ animation-delay: -1.4s; }}
-      .sk-side-glow {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-side-glow 3.4s ease-in-out infinite; }}
-      .sk-side-glow-right {{ animation-delay: -1.7s; }}
-      .sk-divider   {{ animation: sk-divider 4.2s ease-in-out infinite; }}
-      .sk-divider-2 {{ animation-delay: -2.1s; }}
-      .sk-line-spark {{ animation: sk-line-spark 5.5s ease-in-out infinite; }}
-      .sk-sheen     {{ animation: sk-sheen 9s ease-in-out infinite; }}
       .sk-edge      {{ animation: sk-edge 4.6s ease-in-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
         .sk-fire, .sk-fire-glow, .sk-ember, .sk-burst, .sk-ring, .sk-orbit,
-        .sk-dash, .sk-dash-rev, .sk-num, .sk-num-glow, .sk-num text, .sk-sheen,
-        .sk-edge, .sk-side, .sk-side-glow, .sk-side text, .sk-divider,
-        .sk-line-spark, .sk-fire path[fill]:not([fill='none']) {{
+        .sk-dash, .sk-dash-rev, .sk-num, .sk-num-glow, .sk-num text,
+        .sk-edge, .sk-fire path[fill]:not([fill='none']) {{
           animation: none !important;
         }}
         .sk-fire-glow {{ opacity: .3; }}
-        .sk-ember, .sk-burst, .sk-line-spark {{ opacity: 0; }}
+        .sk-ember, .sk-burst {{ opacity: 0; }}
         .sk-ring {{ opacity: .2; }}
-        .sk-side-glow {{ opacity: .18; }}
       }}
     </style>
     <defs>
@@ -286,16 +241,6 @@ def _style(c: dict[str, object]) -> str:
         <stop offset='0%' stop-color='{hot}' stop-opacity='.5'/>
         <stop offset='100%' stop-color='{hot}' stop-opacity='0'/>
       </radialGradient>
-      <radialGradient id='sk-side-glow-grad'>
-        <stop offset='0%' stop-color='{flame}' stop-opacity='.5'/>
-        <stop offset='60%' stop-color='{flame}' stop-opacity='.14'/>
-        <stop offset='100%' stop-color='{flame}' stop-opacity='0'/>
-      </radialGradient>
-      <linearGradient id='sk-sheen-grad' x1='0' y1='0' x2='1' y2='0'>
-        <stop offset='0%' stop-color='{c['sheen']}' stop-opacity='0'/>
-        <stop offset='50%' stop-color='{c['sheen']}' stop-opacity='.12'/>
-        <stop offset='100%' stop-color='{c['sheen']}' stop-opacity='0'/>
-      </linearGradient>
     </defs>
     """
 
@@ -343,17 +288,15 @@ def _behind(c: dict[str, object]) -> str:
     """
 
 
-def _side_layer(c: dict[str, object], side: str, cx: float) -> str:
+def _side_layer(c: dict[str, object], side: str) -> str:
     sparks = c["sparks"]
     items = "\n".join(
         f"          <circle class='sk-ember sk-ember-{variant}' cx='{x}' cy='{y}'"
         f" r='{r}' fill='{sparks[i % len(sparks)]}' style='animation-delay:{delay}s'/>"
         for i, (x, y, r, delay, variant) in enumerate(SIDE_SPARKS[side])
     )
-    glow_cls = "sk-side-glow" if side == "left" else "sk-side-glow sk-side-glow-right"
     return f"""
         <g class='sk-fx' style='pointer-events: none'>
-          <circle class='{glow_cls}' cx='{cx}' cy='71' r='38' fill='url(#sk-side-glow-grad)'/>
 {items}
         </g>
     """
@@ -363,23 +306,15 @@ def _animate_side(svg: str, side: str, c: dict[str, object]) -> str:
     match = SIDE_NUMBER[side].search(svg)
     if not match:
         return svg
-    cx = 82.5 if side == "left" else 412.5
-    cls = "sk-side" if side == "left" else "sk-side sk-side-right"
-    layer = _side_layer(c, side, cx)
-    wrapped = f"<g class='{cls}'>{match.group(0)}</g>"
-    return svg[: match.start()] + layer + wrapped + svg[match.end() :]
+    layer = _side_layer(c, side)
+    return svg[: match.start()] + layer + svg[match.start() :]
 
 
 def _front(c: dict[str, object]) -> str:
     return f"""
         <g class='sk-fx' style='pointer-events: none'>
-          <rect class='sk-sheen' x='0' y='0' width='140' height='195' fill='url(#sk-sheen-grad)'/>
           <rect class='sk-edge' x='0.5' y='0.5' width='494' height='194' rx='4.5'
                 fill='none' stroke='{c['flame']}' stroke-width='1'/>
-          <circle class='sk-line-spark' cx='165' cy='28' r='1.2' fill='{c['hot']}'
-                  style='animation-delay: -1.2s'/>
-          <circle class='sk-line-spark' cx='330' cy='28' r='1.2' fill='{c['hot']}'
-                  style='animation-delay: -3.1s'/>
         </g>
     """
 
@@ -423,13 +358,9 @@ def inject(svg: str, url: str) -> str:
         )
         svg = svg[:anchor] + glow + svg[anchor:]
 
-    # Animate the side numbers (Total Contributions / Longest Streak).
+    # Add the side particles (the side numbers themselves stay static).
     svg = _animate_side(svg, "left", c)
     svg = _animate_side(svg, "right", c)
-
-    # Make the divider lines breathe and carry a traveling spark.
-    svg = svg.replace("<line x1='165'", "<line class='sk-divider' x1='165'", 1)
-    svg = svg.replace("<line x1='330'", "<line class='sk-divider sk-divider-2' x1='330'", 1)
 
     # Wrap the original flame group and add embers inside the same flicker.
     fire = FIRE_GROUP.search(svg)
