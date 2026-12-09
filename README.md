@@ -22,7 +22,7 @@
 
 <!-- Tagline -->
 <p align="center">
-	<img src="https://readme-typing-svg.demolab.com/?lines=Systems+%26+tooling.;Open+source.;Always+building+something.&center=true&width=560&height=46&font=Fira+Code&weight=600&size=20&pause=1400&color=2E9E77&vCenter=true" />
+	<img src="https://readme-typing-svg.demolab.com/?lines=Hi,+I%27m+Silas.;Systems+%26+tooling.;Open+source.;Student+at+Heinrich-Heine-University.;Studying+for+my+master%27s+degree.;Always+building+something.&center=true&width=560&height=46&font=Fira+Code&weight=600&size=20&pause=1400&color=2E9E77&vCenter=true" />
 </p>
 
 <p align="center"><sub>✦ &nbsp; ✧ &nbsp; ✦</sub></p>
