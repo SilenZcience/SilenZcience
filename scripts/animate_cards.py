@@ -20,104 +20,55 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 STYLE = """
-  @keyframes card-row-in {
-    from { opacity: 0; transform: translateX(-14px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes card-icon-pop {
-    from { opacity: 0; transform: scale(.5); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-  @keyframes card-dot-pop {
-    from { opacity: 0; transform: scale(.3); }
-    to   { opacity: 1; transform: scale(1); }
-  }
   @keyframes card-dot-pulse {
     0%, 100% { opacity: 1; }
     50%      { opacity: .62; }
   }
-  @keyframes card-rank-hue {
-    0%, 100% { fill: __ACCENT__; }
-    50%      { fill: __ACCENT2__; }
-  }
+  @keyframes card-spin { to { transform: rotate(360deg); } }
+  @keyframes card-spin-rev { to { transform: rotate(-360deg); } }
   @keyframes card-edge {
     0%, 100% { opacity: .08; }
     50%      { opacity: .30; }
   }
-  @keyframes card-glow {
-    0%, 100% { opacity: .14; transform: scale(1); }
-    50%      { opacity: .38; transform: scale(1.10); }
-  }
-  @keyframes card-spin { to { transform: rotate(360deg); } }
-  @keyframes card-spin-rev { to { transform: rotate(-360deg); } }
-  @keyframes card-bar-in {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
 
-  .header {
-    animation: fadeInAnimation .8s ease-in-out forwards;
-  }
+  /* Disable every upstream/card load-in animation; keep only ambient loops. */
+  .header { opacity: 1 !important; animation: none !important; }
   .rank-text {
-    animation: scaleInAnimation .3s ease-in-out forwards,
-               card-rank-hue 3.4s ease-in-out infinite;
+    opacity: 1 !important;
+    transform: translate(-5px, 5px);
+    animation: none !important;
   }
-  .stagger { opacity: 1; animation: none; }
-  .card-row {
-    animation: card-row-in .55s cubic-bezier(.22,.61,.36,1) both;
-    animation-delay: var(--d, 0ms);
+  .rank-circle {
+    animation: none !important;
+    stroke-dashoffset: __RANK_OFFSET__;
   }
-  .card-row svg.icon {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: card-icon-pop .45s cubic-bezier(.22,.61,.36,1) both;
-    animation-delay: var(--d, 0ms);
-  }
+  .stagger { opacity: 1; animation: none !important; }
+  .card-row { opacity: 1; transform: none; animation: none !important; }
+  .card-row svg.icon { opacity: 1; transform: none; animation: none !important; }
   .card-row circle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: card-dot-pop .5s cubic-bezier(.22,.61,.36,1) both,
-               card-dot-pulse 2.6s ease-in-out infinite;
-    animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + .7s);
+    animation: card-dot-pulse 2.6s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
   }
-  #rect-mask rect { animation: none; }
-  .card-bar {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: card-bar-in .65s cubic-bezier(.22,.61,.36,1) both;
-    animation-delay: var(--bar-delay, 0ms);
-  }
-  .card-rank-glow {
-    transform-box: fill-box;
-    transform-origin: center;
-    opacity: .18;
-    animation: card-glow 2.8s ease-in-out infinite;
-  }
+  #rect-mask rect { animation: none !important; }
+  .lang-progress { animation: none !important; }
+  .card-bar { transform: none; animation: none !important; }
+  .card-rank-glow { opacity: .18; }
   .card-dash {
     transform-box: fill-box;
     transform-origin: center;
     animation: card-spin 22s linear infinite;
   }
   .card-dash-rev { animation: card-spin-rev 30s linear infinite; }
-  .card-orbit {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: card-spin 16s linear infinite;
-  }
-  .card-edge { opacity: .15; animation: card-edge 4.6s ease-in-out infinite; }
+  .card-edge { animation: card-edge 4.6s ease-in-out infinite; }
 
   @media (prefers-reduced-motion: reduce) {
-    .header, .rank-text, .stagger, .card-row, .card-row svg.icon,
-    .card-row circle, .rank-circle, .card-rank-glow, .card-dash,
-    .card-dash-rev, .card-orbit, .card-bar, .card-edge {
+    .card-row circle, .card-dash, .card-dash-rev, .card-edge {
       animation: none !important;
     }
-    .stagger, .card-row, .card-row svg.icon, .card-row circle {
-      opacity: 1 !important;
-      transform: none !important;
-    }
+    .card-row circle { opacity: 1 !important; }
     .card-rank-glow { opacity: .18; }
     .card-edge { opacity: .15; }
+    .rank-text { transform: translate(-5px, 5px); }
   }
 """
 
@@ -130,6 +81,10 @@ ROOT_DIMS = re.compile(
     re.DOTALL,
 )
 RANK_GROUP = re.compile(r'<g[^>]*data-testid="rank-circle"[^>]*>', re.DOTALL)
+RANK_FINAL = re.compile(
+    r"@keyframes\s+rankAnimation\s*\{.*?to\s*\{\s*stroke-dashoffset:\s*([^;]+);",
+    re.DOTALL,
+)
 
 
 def fetch_svg(url: str) -> str:
@@ -154,11 +109,8 @@ def _palette(url: str) -> dict[str, str]:
     }
 
 
-def _style(palette: dict[str, str]) -> str:
-    return (
-        STYLE.replace("__ACCENT__", palette["accent"])
-        .replace("__ACCENT2__", palette["accent2"])
-    )
+def _style(rank_offset: str) -> str:
+    return STYLE.replace("__RANK_OFFSET__", rank_offset)
 
 
 def _defs(palette: dict[str, str], kind: str) -> str:
@@ -222,7 +174,6 @@ def _rank_fx(svg: str, palette: dict[str, str]) -> str:
     glow = radius + 6
     dash1 = radius + 8
     dash2 = radius + 14
-    orbit = radius + 10
 
     fx = f"""<g class='card-rank-fx' pointer-events='none'>
       <circle class='card-rank-glow' cx='{cx:g}' cy='{cy:g}' r='{glow:g}'
@@ -233,12 +184,6 @@ def _rank_fx(svg: str, palette: dict[str, str]) -> str:
       <circle class='card-dash card-dash-rev' cx='{cx:g}' cy='{cy:g}' r='{dash2:g}'
               fill='none' stroke='{palette['accent']}' stroke-width='1'
               stroke-dasharray='1 14' opacity='.30'/>
-      <g class='card-orbit'>
-        <circle cx='{cx:g}' cy='{cy - orbit:g}' r='1.6' fill='{palette['accent2']}'/>
-        <circle cx='{cx + orbit:g}' cy='{cy:g}' r='1.3' fill='{palette['accent']}'/>
-        <circle cx='{cx:g}' cy='{cy + orbit:g}' r='1.1' fill='{palette['accent2']}'/>
-        <circle cx='{cx - orbit:g}' cy='{cy:g}' r='1.4' fill='{palette['accent']}'/>
-      </g>
     </g>"""
     return svg[: group.start()] + fx + svg[group.start() :]
 
@@ -268,11 +213,14 @@ def inject(svg: str, url: str, kind: str) -> str:
     if kind == "stats":
         svg = _rank_fx(svg, palette)
 
+    rank_match = RANK_FINAL.search(svg)
+    rank_offset = rank_match.group(1).strip() if rank_match else "0"
+
     if "</style>" not in svg:
         raise ValueError("Unexpected card SVG: missing </style>")
     svg = svg.replace(
         "</style>",
-        f"</style>\n<style id='card-anim'>{_style(palette)}</style>"
+        f"</style>\n<style id='card-anim'>{_style(rank_offset)}</style>"
         f"{_defs(palette, kind)}",
         1,
     )

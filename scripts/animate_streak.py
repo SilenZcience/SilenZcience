@@ -24,10 +24,6 @@ FIRE_GROUP = re.compile(
     r"<g transform='translate\(247\.5,\s*19\.5\)'.*?</g>",
     re.DOTALL,
 )
-NUMBER_GROUP = re.compile(
-    r"<g transform='translate\(247\.5,\s*48\)'>.*?</g>",
-    re.DOTALL,
-)
 
 # cx, cy, r, animation-delay, drift variant
 EMBERS = [
@@ -37,12 +33,6 @@ EMBERS = [
     (247, 41, 1.2, -2.4, "a"),
     (257, 43, 0.9, -0.7, "b"),
     (240, 43, 1.0, -1.5, "c"),
-    (251, 40, 1.4, -0.9, "a"),
-    (238, 41, 0.8, -2.1, "b"),
-    (259, 41, 1.1, -1.3, "c"),
-    (246, 44, 0.9, -0.4, "a"),
-    (242, 40, 1.2, -2.7, "b"),
-    (255, 44, 1.0, -1.7, "c"),
 ]
 
 # cx, cy, r, animation-delay, direction variant
@@ -50,38 +40,7 @@ BURSTS = [
     (249, 43, 1.5, -0.1, "a"),
     (245, 42, 1.2, -1.3, "b"),
     (253, 42, 1.3, -2.1, "c"),
-    (247, 44, 1.1, -0.8, "a"),
-    (251, 44, 1.4, -2.6, "b"),
-    (243, 43, 1.0, -1.7, "c"),
 ]
-
-# cx, cy, r  (kept symmetric so the bbox centre is the ring centre)
-ORBIT = [
-    (247.5, 31, 1.6),
-    (287.5, 71, 1.3),
-    (247.5, 111, 1.1),
-    (207.5, 71, 1.4),
-]
-
-# cx, cy, r, animation-delay, drift variant
-SIDE_SPARKS = {
-    "left": [
-        (56, 92, 1.0, -0.4, "b"),
-        (82, 96, 1.3, -1.6, "a"),
-        (108, 91, 0.9, -2.5, "c"),
-    ],
-    "right": [
-        (386, 92, 1.0, -1.1, "c"),
-        (412, 96, 1.3, -2.3, "a"),
-        (438, 91, 0.9, -0.7, "b"),
-    ],
-}
-
-SIDE_NUMBER = {
-    "left": re.compile(r"<g transform='translate\(82\.5,\s*48\)'>.*?</g>", re.DOTALL),
-    "right": re.compile(r"<g transform='translate\(412\.5,\s*48\)'>.*?</g>", re.DOTALL),
-}
-
 
 def fetch_svg(url: str) -> str:
     url = url.split("#", 1)[0]
@@ -112,7 +71,7 @@ def _palette(url: str) -> dict[str, object]:
 
 
 def _style(c: dict[str, object]) -> str:
-    flame, hot, lite, ember = c["flame"], c["hot"], c["lite"], c["ember"]
+    flame = c["flame"]
     return f"""
     <style id='sk-fire-anim'>
       @keyframes sk-fire {{
@@ -122,11 +81,6 @@ def _style(c: dict[str, object]) -> str:
         43%      {{ transform: scale(1.03, .98) translateX(.5px); opacity: .92; }}
         61%      {{ transform: scale(1, 1.03) translateY(-.5px); opacity: 1; }}
         78%      {{ transform: scale(1.04, .97) translateY(.5px); opacity: .94; }}
-      }}
-      @keyframes sk-flame {{
-        0%, 100% {{ fill: {flame}; }}
-        35%      {{ fill: {hot}; }}
-        65%      {{ fill: {lite}; }}
       }}
       @keyframes sk-fire-glow {{
         0%, 100% {{ opacity: .18; transform: scale(1); }}
@@ -172,26 +126,12 @@ def _style(c: dict[str, object]) -> str:
         50%      {{ opacity: .30; transform: scale(1.06); }}
       }}
       @keyframes sk-spin {{ to {{ transform: rotate(360deg); }} }}
-      @keyframes sk-spin-rev {{ to {{ transform: rotate(-360deg); }} }}
-      @keyframes sk-num {{
-        0%, 100% {{ transform: scale(1); }}
-        50%      {{ transform: scale(1.06); }}
-      }}
-      @keyframes sk-num-hue {{
-        0%, 100% {{ fill: {hot}; }}
-        50%      {{ fill: {lite}; }}
-      }}
-      @keyframes sk-num-glow {{
-        0%, 100% {{ opacity: .10; transform: scale(.95); }}
-        50%      {{ opacity: .34; transform: scale(1.08); }}
-      }}
       @keyframes sk-edge {{
         0%, 100% {{ opacity: .08; }}
         50%      {{ opacity: .35; }}
       }}
       .sk-fire      {{ transform-box: fill-box; transform-origin: center bottom;
                        animation: sk-fire 1.7s ease-in-out infinite; }}
-      .sk-fire path[fill]:not([fill='none']) {{ animation: sk-flame 3.6s linear infinite; }}
       .sk-fire-glow {{ transform-box: fill-box; transform-origin: center;
                        animation: sk-fire-glow 1.7s ease-in-out infinite; }}
       .sk-ember     {{ transform-box: fill-box; transform-origin: center;
@@ -208,27 +148,18 @@ def _style(c: dict[str, object]) -> str:
       .sk-burst-c   {{ animation-name: sk-burst-c; }}
       .sk-ring      {{ transform-box: fill-box; transform-origin: center;
                        animation: sk-ring 3.4s ease-in-out infinite; }}
-      .sk-orbit     {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-spin 16s linear infinite; }}
       .sk-dash      {{ transform-box: fill-box; transform-origin: center;
                        animation: sk-spin 22s linear infinite; }}
-      .sk-dash-rev  {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-spin-rev 30s linear infinite; }}
-      .sk-num       {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-num 2.3s ease-in-out infinite; }}
-      .sk-num text  {{ animation: sk-num-hue 2.8s ease-in-out infinite; }}
-      .sk-num-glow  {{ transform-box: fill-box; transform-origin: center;
-                       animation: sk-num-glow 2.3s ease-in-out infinite; }}
       .sk-edge      {{ animation: sk-edge 4.6s ease-in-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .sk-fire, .sk-fire-glow, .sk-ember, .sk-burst, .sk-ring, .sk-orbit,
-        .sk-dash, .sk-dash-rev, .sk-num, .sk-num-glow, .sk-num text,
-        .sk-edge, .sk-fire path[fill]:not([fill='none']) {{
+        .sk-fire, .sk-fire-glow, .sk-ember, .sk-burst, .sk-ring,
+        .sk-dash, .sk-edge {{
           animation: none !important;
         }}
         .sk-fire-glow {{ opacity: .3; }}
         .sk-ember, .sk-burst {{ opacity: 0; }}
         .sk-ring {{ opacity: .2; }}
+        .sk-edge {{ opacity: .12; }}
       }}
     </style>
     <defs>
@@ -236,10 +167,6 @@ def _style(c: dict[str, object]) -> str:
         <stop offset='0%' stop-color='{flame}' stop-opacity='.55'/>
         <stop offset='55%' stop-color='{flame}' stop-opacity='.16'/>
         <stop offset='100%' stop-color='{flame}' stop-opacity='0'/>
-      </radialGradient>
-      <radialGradient id='sk-num-glow-grad'>
-        <stop offset='0%' stop-color='{hot}' stop-opacity='.5'/>
-        <stop offset='100%' stop-color='{hot}' stop-opacity='0'/>
       </radialGradient>
     </defs>
     """
@@ -264,50 +191,16 @@ def _bursts(c: dict[str, object]) -> str:
 
 
 def _behind(c: dict[str, object]) -> str:
-    sparks = c["sparks"]
-    orbit = "\n".join(
-        f"            <circle cx='{x}' cy='{y}' r='{r}' fill='{sparks[i % len(sparks)]}'/>"
-        for i, (x, y, r) in enumerate(ORBIT)
-    )
     return f"""
         <g class='sk-fx' style='pointer-events: none'>
           <circle class='sk-fire-glow' cx='249' cy='31' r='30' fill='url(#sk-fire-glow-grad)'/>
-          <circle class='sk-fire-glow' cx='249' cy='31' r='48' fill='url(#sk-fire-glow-grad)'
-                  opacity='.5' style='animation-delay: -.55s; animation-duration: 2.4s'/>
           <circle class='sk-ring' cx='247.5' cy='71' r='40' fill='none'
                   stroke='{c['flame']}' stroke-width='5'/>
           <circle class='sk-dash' cx='247.5' cy='71' r='47' fill='none'
                   stroke='{c['hot']}' stroke-width='1' stroke-dasharray='2 10' opacity='.4'/>
-          <circle class='sk-dash-rev' cx='247.5' cy='71' r='53' fill='none'
-                  stroke='{c['flame']}' stroke-width='1' stroke-dasharray='1 14' opacity='.3'/>
-          <g class='sk-orbit'>
-{orbit}
-          </g>
 {_bursts(c)}
         </g>
     """
-
-
-def _side_layer(c: dict[str, object], side: str) -> str:
-    sparks = c["sparks"]
-    items = "\n".join(
-        f"          <circle class='sk-ember sk-ember-{variant}' cx='{x}' cy='{y}'"
-        f" r='{r}' fill='{sparks[i % len(sparks)]}' style='animation-delay:{delay}s'/>"
-        for i, (x, y, r, delay, variant) in enumerate(SIDE_SPARKS[side])
-    )
-    return f"""
-        <g class='sk-fx' style='pointer-events: none'>
-{items}
-        </g>
-    """
-
-
-def _animate_side(svg: str, side: str, c: dict[str, object]) -> str:
-    match = SIDE_NUMBER[side].search(svg)
-    if not match:
-        return svg
-    layer = _side_layer(c, side)
-    return svg[: match.start()] + layer + svg[match.start() :]
 
 
 def _front(c: dict[str, object]) -> str:
@@ -345,22 +238,6 @@ def inject(svg: str, url: str) -> str:
 
     if "</defs>" not in svg or "</svg>" not in svg:
         raise ValueError("Unexpected streak SVG: missing </defs> or </svg>")
-
-    # Glow behind the current streak number.
-    number = NUMBER_GROUP.search(svg)
-    if number:
-        wrapped = f"<g class='sk-num'>{number.group(0)}</g>"
-        svg = svg[: number.start()] + wrapped + svg[number.end() :]
-        anchor = svg.find("<g class='sk-num'>")
-        glow = (
-            "<circle class='sk-num-glow' cx='247.5' cy='71' r='34'"
-            " fill='url(#sk-num-glow-grad)'/>"
-        )
-        svg = svg[:anchor] + glow + svg[anchor:]
-
-    # Add the side particles (the side numbers themselves stay static).
-    svg = _animate_side(svg, "left", c)
-    svg = _animate_side(svg, "right", c)
 
     # Wrap the original flame group and add embers inside the same flicker.
     fire = FIRE_GROUP.search(svg)
