@@ -137,5 +137,6 @@
 
 <!-- Footer -->
 <p align="center">
-	<img src="./Footer.svg" width="100%" alt="" />
+	<img src="./FooterDark.svg#gh-dark-mode-only" width="100%" alt="" />
+	<img src="./FooterBright.svg#gh-light-mode-only" width="100%" alt="" />
 </p>
