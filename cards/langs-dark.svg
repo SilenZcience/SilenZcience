@@ -1,0 +1,366 @@
+
+      <svg
+        width="320"
+        height="215"
+        viewBox="0 0 320 215"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-labelledby="descId"
+      >
+        <title id="titleId"></title>
+        <desc id="descId"></desc>
+        <style>
+          .header {
+            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+            fill: #fe428e;
+            animation: fadeInAnimation 0.8s ease-in-out forwards;
+          }
+          @supports(-moz-appearance: auto) {
+            /* Selector detects Firefox */
+            .header { font-size: 15.5px; }
+          }
+          
+    @keyframes slideInAnimation {
+      from {
+        width: 0;
+      }
+      to {
+        width: calc(100%-100px);
+      }
+    }
+    @keyframes growWidthAnimation {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+    .stat {
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #a9fef7;
+    }
+    @supports(-moz-appearance: auto) {
+      /* Selector detects Firefox */
+      .stat { font-size:12px; }
+    }
+    .bold { font-weight: 700 }
+    .lang-name {
+      font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
+      fill: #a9fef7;
+    }
+    .stagger {
+      opacity: 0;
+      animation: fadeInAnimation 0.3s ease-in-out forwards;
+    }
+    #rect-mask rect{
+      animation: slideInAnimation 1s ease-in-out forwards;
+    }
+    .lang-progress{
+      animation: growWidthAnimation 0.6s ease-in-out forwards;
+    }
+    
+
+          
+      /* Animations */
+      @keyframes scaleInAnimation {
+        from {
+          transform: translate(-5px, 5px) scale(0);
+        }
+        to {
+          transform: translate(-5px, 5px) scale(1);
+        }
+      }
+      @keyframes fadeInAnimation {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    
+          
+        </style>
+<style id='card-anim'>
+  @keyframes card-dot-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .62; }
+  }
+  @keyframes card-spin { to { transform: rotate(360deg); } }
+  @keyframes card-spin-rev { to { transform: rotate(-360deg); } }
+  @keyframes card-edge {
+    0%, 100% { opacity: .08; }
+    50%      { opacity: .30; }
+  }
+
+  /* Disable every upstream/card load-in animation; keep only ambient loops. */
+  .header { opacity: 1 !important; animation: none !important; }
+  .rank-text {
+    opacity: 1 !important;
+    transform: translate(-5px, 5px);
+    animation: none !important;
+  }
+  .rank-circle {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .stagger { opacity: 1; animation: none !important; }
+  .card-row { opacity: 1; transform: none; animation: none !important; }
+  .card-row svg.icon { opacity: 1; transform: none; animation: none !important; }
+  .card-row circle {
+    animation: card-dot-pulse 2.6s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  #rect-mask rect { animation: none !important; }
+  .lang-progress { animation: none !important; }
+  .card-bar { transform: none; animation: none !important; }
+  .card-rank-glow { opacity: .18; }
+  .card-dash {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: card-spin 22s linear infinite;
+  }
+  .card-dash-rev { animation: card-spin-rev 30s linear infinite; }
+  .card-edge { animation: card-edge 4.6s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-row circle, .card-dash, .card-dash-rev, .card-edge {
+      animation: none !important;
+    }
+    .card-row circle { opacity: 1 !important; }
+    .card-rank-glow { opacity: .18; }
+    .card-edge { opacity: .15; }
+    .rank-text { transform: translate(-5px, 5px); }
+  }
+</style>
+    <defs>
+    </defs>
+
+        
+
+        <rect
+          data-testid="card-bg"
+          x="0.5"
+          y="0.5"
+          rx="4.5"
+          height="99%"
+          stroke="#e4e2e2"
+          width="319"
+          fill="#141321"
+          stroke-opacity="0"
+        />
+
+        
+      <g
+        data-testid="card-title"
+        transform="translate(25, 35)"
+      >
+        <g transform="translate(0, 0)">
+      <text
+        x="0"
+        y="0"
+        class="header"
+        data-testid="header"
+      >Most Used Languages</text>
+    </g>
+      </g>
+    
+
+        <g
+          data-testid="main-card-body"
+          transform="translate(0, 55)"
+        >
+          
+    <svg data-testid="lang-items" x="25">
+      
+  
+      <mask id="rect-mask">
+          <rect x="0" y="0" width="270" height="8" fill="white" rx="5"/>
+        </mask>
+        
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:0ms' data-testid='lang-progress'
+          x="0"
+          y="0"
+          width="129.64"
+          height="8"
+          fill="#7355dd"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:70ms' data-testid='lang-progress'
+          x="129.64"
+          y="0"
+          width="71.48"
+          height="8"
+          fill="#3572A5"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:140ms' data-testid='lang-progress'
+          x="201.12"
+          y="0"
+          width="24.44"
+          height="8"
+          fill="#3D6117"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:210ms' data-testid='lang-progress'
+          x="225.56"
+          y="0"
+          width="10.48"
+          height="8"
+          fill="#dea584"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:280ms' data-testid='lang-progress'
+          x="236.04"
+          y="0"
+          width="19.58"
+          height="8"
+          fill="#555555"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:350ms' data-testid='lang-progress'
+          x="245.62"
+          y="0"
+          width="17.6"
+          height="8"
+          fill="#239dad"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:420ms' data-testid='lang-progress'
+          x="253.22"
+          y="0"
+          width="14.969999999999999"
+          height="8"
+          fill="#6E4C13"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:490ms' data-testid='lang-progress'
+          x="258.19"
+          y="0"
+          width="14.58"
+          height="8"
+          fill="#1C3552"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:560ms' data-testid='lang-progress'
+          x="262.77"
+          y="0"
+          width="14.07"
+          height="8"
+          fill="#db5855"
+        />
+      
+        <rect
+          mask="url(#rect-mask)"
+          class='card-bar' style='--bar-delay:630ms' data-testid='lang-progress'
+          x="266.84"
+          y="0"
+          width="13.16"
+          height="8"
+          fill="#4F5D95"
+        />
+      
+      
+    <g transform="translate(0, 25)">
+      <g transform="translate(0, 0)"><g transform="translate(0, 0)">
+    <g class='card-row' style='--d:450ms'><g class="stagger" style="animation-delay: 450ms">
+      <circle cx="5" cy="6" r="5" fill="#7355dd" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        C# 48.02%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 25)">
+    <g class='card-row' style='--d:600ms'><g class="stagger" style="animation-delay: 600ms">
+      <circle cx="5" cy="6" r="5" fill="#3572A5" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        Python 26.47%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 50)">
+    <g class='card-row' style='--d:750ms'><g class="stagger" style="animation-delay: 750ms">
+      <circle cx="5" cy="6" r="5" fill="#3D6117" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        TeX 9.05%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 75)">
+    <g class='card-row' style='--d:900ms'><g class="stagger" style="animation-delay: 900ms">
+      <circle cx="5" cy="6" r="5" fill="#dea584" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        Rust 3.88%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 100)">
+    <g class='card-row' style='--d:1050ms'><g class="stagger" style="animation-delay: 1050ms">
+      <circle cx="5" cy="6" r="5" fill="#555555" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        C 3.55%
+      </text>
+    </g></g>
+  </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
+    <g class='card-row' style='--d:450ms'><g class="stagger" style="animation-delay: 450ms">
+      <circle cx="5" cy="6" r="5" fill="#239dad" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        Typst 2.82%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 25)">
+    <g class='card-row' style='--d:600ms'><g class="stagger" style="animation-delay: 600ms">
+      <circle cx="5" cy="6" r="5" fill="#6E4C13" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        Assembly 1.84%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 50)">
+    <g class='card-row' style='--d:750ms'><g class="stagger" style="animation-delay: 750ms">
+      <circle cx="5" cy="6" r="5" fill="#1C3552" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        AutoIt 1.69%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 75)">
+    <g class='card-row' style='--d:900ms'><g class="stagger" style="animation-delay: 900ms">
+      <circle cx="5" cy="6" r="5" fill="#db5855" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        Clojure 1.51%
+      </text>
+    </g></g>
+  </g><g transform="translate(0, 100)">
+    <g class='card-row' style='--d:1050ms'><g class="stagger" style="animation-delay: 1050ms">
+      <circle cx="5" cy="6" r="5" fill="#4F5D95" />
+      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+        PHP 1.17%
+      </text>
+    </g></g>
+  </g></g>
+    </g>
+  
+    </svg>
+  
+        </g>
+      
+    <g class='card-fx' pointer-events='none'>
+      <rect class='card-edge' x='0.5' y='0.5' width='319'
+            height='212.85' rx='4.5' fill='none'
+            stroke='#FE428E' stroke-width='1'/>
+    </g></svg>
+    
